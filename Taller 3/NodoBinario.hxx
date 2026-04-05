@@ -1,0 +1,48 @@
+#include "NodoBinario.h"
+
+template < class T >
+NodoBinario<T>::NodoBinario() {
+  this->hijoIzq = NULL;
+  this->hijoDer = NULL;
+  this->altura = 0;
+}
+
+template < class T >
+NodoBinario<T>::NodoBinario(T& val) {
+  this->dato = val;
+  this->hijoIzq = NULL;
+  this->hijoDer = NULL;
+  this->altura = 0;
+}
+
+template < class T >
+NodoBinario<T>::~NodoBinario() {}
+
+template < class T >
+T& NodoBinario<T>::obtenerDato() { return this->dato; }
+
+template < class T >
+void NodoBinario<T>::fijarDato(T& val) { this->dato = val; }
+
+template < class T >
+NodoBinario<T>* NodoBinario<T>::obtenerHijoIzq() { return this->hijoIzq; }
+
+template < class T >
+NodoBinario<T>* NodoBinario<T>::obtenerHijoDer() { return this->hijoDer; }
+
+template < class T >
+void NodoBinario<T>::fijarHijoIzq(NodoBinario<T>* izq) { this->hijoIzq = izq; }
+
+template < class T >
+void NodoBinario<T>::fijarHijoDer(NodoBinario<T>* der) { this->hijoDer = der; }
+
+template < class T >
+int NodoBinario<T>::obtenerAltura() { return this->altura; }
+
+template < class T >
+void NodoBinario<T>::fijarAltura(int alt) { this->altura = alt; }
+
+template < class T >
+bool NodoBinario<T>::esHoja() {
+  return (this->hijoIzq == NULL && this->hijoDer == NULL);
+}
