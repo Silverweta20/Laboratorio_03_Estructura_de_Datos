@@ -24,7 +24,7 @@
 #include <set>
 
 // TODO #11: Incluir cabecera de la STL correspondiente al montículo
-// #include "monticulo.h"
+#include "monticulo.h"
 
 typedef std::list<std::string> TList;
 
@@ -35,7 +35,7 @@ typedef ArbolAVL< std::string > TAVL;
 typedef std::set< std::string > TRN;
 
 // TODO #12: Definir Montículo de tipo std::string
-// typedef monticulo< std::string > THeap;
+typedef monticulo< std::string > THeap;
 
 struct ReadStats {
   std::size_t ops_total   = 0;
@@ -103,7 +103,7 @@ int main(int argc, char *argv[])
   TRN miArbolRN;
 
   // TODO #13: Definir variable tipo Montículo.
-  // THeap miMonticulo;
+  THeap miMonticulo;
 
   // --- SECCIÓN PARA EL TODO #04 ---
   ReadStats statsAVL;
@@ -135,9 +135,14 @@ int main(int argc, char *argv[])
   std::chrono::steady_clock::time_point t1RN = std::chrono::steady_clock::now();
   statsRN.secs_total = std::chrono::duration<double>(t1RN - t0RN).count();
 
+  // TODO #14: Usar el archivo para llenar el montículo
   ReadStats statsHeap;
   std::chrono::steady_clock::time_point t0Heap = std::chrono::steady_clock::now();
-  // bool lecturaHeap = LeerArbol(miMonticulo, archivo, medirCadaOperacion, statsHeap);
+  bool lecturaHeap = LeerArbol(miMonticulo, archivo, medirCadaOperacion, statsHeap);
+  if (!lecturaHeap) {
+      std::cerr << "Error al leer el archivo para el Heap" << std::endl;
+      return 1;
+  }
   std::chrono::steady_clock::time_point t1Heap = std::chrono::steady_clock::now();
   double tiempoLecturaHeap = std::chrono::duration<double>(t1Heap - t0Heap).count();
   statsHeap.secs_total = tiempoLecturaHeap;
@@ -156,7 +161,7 @@ int main(int argc, char *argv[])
   inordenRN.assign(miArbolRN.begin(), miArbolRN.end());
 
   // TODO #15: Llamar la función que genera el recorrido en inorden del montículo y lo guarda en una lista dada como parámetro.
-  // miMonticulo.inordenEnLista(inordenHeap);
+  inordenHeap = miMonticulo.inOrder();
 
 
   std::size_t sizeAVL  = inordenAVL.size();
