@@ -125,7 +125,16 @@ NodoBinario<T>* ArbolAVL<T>::eliminar(NodoBinario<T>* nodo, T val, bool& elimina
       if (temp == NULL) {
         temp = nodo;
         nodo = NULL;
-      } else *nodo = *temp;
+        temp->fijarHijoIzq(NULL);
+        temp->fijarHijoDer(NULL);
+      } else {
+        nodo->fijarDato(temp->obtenerDato());
+        nodo->fijarAltura(temp->obtenerAltura());
+        nodo->fijarHijoIzq(temp->obtenerHijoIzq());
+        nodo->fijarHijoDer(temp->obtenerHijoDer());
+        temp->fijarHijoIzq(NULL);
+        temp->fijarHijoDer(NULL);
+      }
       delete temp;
     } else {
       NodoBinario<T>* temp = nodo->obtenerHijoDer();

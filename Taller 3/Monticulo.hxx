@@ -22,6 +22,7 @@ Monticulo<T>::Monticulo(T val) {
 
 template<class T>
 void Monticulo<T>::insert(T val) {
+  //para duplicados
   if(find(data.begin(), data.end(), val) != data.end()){
     return;
   }
@@ -43,7 +44,7 @@ void Monticulo<T>::erase(T val) {
 template <class T>
 void Monticulo<T>::inordenEnLista(list<T>& lista) {
   vector<T> copia = data;          // copia para no dañar el heap original
-  sort(copia.begin(), copia.end()); // ordena de menor a mayor
+  sort(copia.begin(), copia.end()); // ordena de menor a mayor pq es MaxHeap
   lista.insert(lista.end(), copia.begin(), copia.end());
 }
 

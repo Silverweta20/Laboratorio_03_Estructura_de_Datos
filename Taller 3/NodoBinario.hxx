@@ -1,3 +1,6 @@
+#ifndef NODOBINARIO_HXX
+#define NODOBINARIO_HXX
+
 #include "NodoBinario.h"
 
 template < class T >
@@ -16,7 +19,16 @@ NodoBinario<T>::NodoBinario(T& val) {
 }
 
 template < class T >
-NodoBinario<T>::~NodoBinario() {}
+NodoBinario<T>::~NodoBinario() {
+  if (this->hijoIzq != NULL) { 
+    delete this->hijoIzq; 
+    this->hijoIzq = NULL; 
+  }
+  if (this->hijoDer != NULL) { 
+    delete this->hijoDer; 
+    this->hijoDer = NULL; 
+  }
+}
 
 template < class T >
 T& NodoBinario<T>::obtenerDato() { return this->dato; }
@@ -55,3 +67,5 @@ void NodoBinario<T>::inOrden(list<T>& lista) {
     if(this->hijoDer != NULL)
         this->hijoDer->inOrden(lista);
 }
+
+#endif
