@@ -4,6 +4,8 @@
 #include "NodoBinario.h"
 #include <list>
 
+using namespace std;
+
 template < class T >
 class ArbolAVL {
   protected:
@@ -19,9 +21,8 @@ class ArbolAVL {
     void insert(T val);
     void erase(T val);
     bool buscar(T val);
-    void inOrden();
     void nivelOrden();
-    std::list<T> obtenerInOrden();
+    void inordenEnLista(list<T>& lista);
 
   protected:
     int obtenerAltura(NodoBinario<T>* nodo);
@@ -34,8 +35,6 @@ class ArbolAVL {
     NodoBinario<T>* insertar(NodoBinario<T>* nodo, T val, bool& insertado);
     NodoBinario<T>* eliminar(NodoBinario<T>* nodo, T val, bool& eliminado);
     int tamano(NodoBinario<T>* nodo);
-    void inOrden(NodoBinario<T>* nodo);
-    void obtenerInOrden(NodoBinario<T>* nodo, std::list<T>& lista);
 };
 
 #include "ArbolAVL.hxx"

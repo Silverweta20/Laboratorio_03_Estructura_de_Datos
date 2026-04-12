@@ -46,3 +46,12 @@ template < class T >
 bool NodoBinario<T>::esHoja() {
   return (this->hijoIzq == NULL && this->hijoDer == NULL);
 }
+
+template <class T>
+void NodoBinario<T>::inOrden(list<T>& lista) {
+    if(this->hijoIzq != NULL)
+        this->hijoIzq->inOrden(lista);
+    lista.push_back(this->dato);
+    if(this->hijoDer != NULL)
+        this->hijoDer->inOrden(lista);
+}

@@ -3,6 +3,8 @@
 
 #include <iostream>
 
+using namespace std;
+
 template < class T >
 class NodoBinario {
   protected:
@@ -24,6 +26,7 @@ class NodoBinario {
     int obtenerAltura();
     void fijarAltura(int alt);
     bool esHoja();
+    void inOrden(list<T>& lista);
 };
 
 #include "NodoBinario.hxx"

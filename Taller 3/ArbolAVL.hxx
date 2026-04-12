@@ -1,3 +1,6 @@
+#ifndef ARBOLAVL_HXX
+#define ARBOLAVL_HXX
+
 #include "ArbolAVL.h"
 #include <queue>
 #include <iostream>
@@ -147,28 +150,9 @@ bool ArbolAVL<T>::buscar(T val) {
 }
 
 template < class T >
-void ArbolAVL<T>::inOrden() { inOrden(raiz); std::cout << std::endl; }
-template < class T >
-void ArbolAVL<T>::inOrden(NodoBinario<T>* nodo) {
-  if (nodo != NULL) {
-    inOrden(nodo->obtenerHijoIzq());
-    std::cout << nodo->obtenerDato() << " ";
-    inOrden(nodo->obtenerHijoDer());
-  }
+void ArbolAVL<T>::inordenEnLista(std::list<T>& lista) {
+    if(!this->esVacio())
+        this->raiz->inOrden(lista);
 }
 
-template < class T >
-std::list<T> ArbolAVL<T>::obtenerInOrden() {
-  std::list<T> lista;
-  obtenerInOrden(raiz, lista);
-  return lista;
-}
-
-template < class T >
-void ArbolAVL<T>::obtenerInOrden(NodoBinario<T>* nodo, std::list<T>& lista) {
-  if (nodo != NULL) {
-    obtenerInOrden(nodo->obtenerHijoIzq(), lista);
-    lista.push_back(nodo->obtenerDato());
-    obtenerInOrden(nodo->obtenerHijoDer(), lista);
-  }
-}
+#endif

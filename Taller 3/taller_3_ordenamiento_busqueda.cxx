@@ -21,10 +21,10 @@
 #include "ArbolAVL.h"
 
 // TODO #06: Incluir cabecera de la STL correspondiente al árbol rojinegro
-#include <set>
+#include "ArbolRN.h"
 
 // TODO #11: Incluir cabecera de la STL correspondiente al montículo
-#include "monticulo.h"
+#include "Monticulo.h"
 
 typedef std::list<std::string> TList;
 
@@ -32,10 +32,10 @@ typedef std::list<std::string> TList;
 typedef ArbolAVL< std::string > TAVL;
 
 // TODO #07: Definir árbol rojinegro de tipo std::string
-typedef std::set< std::string > TRN;
+typedef ArbolRN< std::string > TRN;
 
 // TODO #12: Definir Montículo de tipo std::string
-typedef monticulo< std::string > THeap;
+typedef Monticulo< std::string > THeap;
 
 struct ReadStats {
   std::size_t ops_total   = 0;
@@ -97,7 +97,7 @@ int main(int argc, char *argv[])
   const bool medirCadaOperacion = (modo == 'Y');
 
   // TODO #03: Definir variable tipo árbol AVL.
-  TAVL avl;
+  TAVL miArbolAVL;
 
   // TODO #08: Definir variable tipo árbol rojinegro.
   TRN miArbolRN;
@@ -105,13 +105,11 @@ int main(int argc, char *argv[])
   // TODO #13: Definir variable tipo Montículo.
   THeap miMonticulo;
 
-  // --- SECCIÓN PARA EL TODO #04 ---
+  // TODO #04: Usar el archivo para llenar el árbol AVL
   ReadStats statsAVL;
   std::chrono::steady_clock::time_point t0AVL = std::chrono::steady_clock::now();
   
-  // TODO #04: Usar el archivo para llenar el árbol AVL
-  
-  bool lecturaAVL = LeerArbol<TAVL>(avl, archivo, medirCadaOperacion, statsAVL);
+  bool lecturaAVL = LeerArbol(miArbolAVL, archivo, medirCadaOperacion, statsAVL);
   
   if (!lecturaAVL) {
       std::cerr << "Error al leer el archivo para el AVL" << std::endl;
@@ -121,11 +119,10 @@ int main(int argc, char *argv[])
   std::chrono::steady_clock::time_point t1AVL = std::chrono::steady_clock::now();
   statsAVL.secs_total = std::chrono::duration<double>(t1AVL - t0AVL).count();
 
+  // TODO #09: Usar el archivo para llenar el árbol RN 
   ReadStats statsRN;
   std::chrono::steady_clock::time_point t0RN = std::chrono::steady_clock::now();
-  
-  // TODO #09: Usar el archivo para llenar el árbol RN 
-  bool lecturaRN = LeerArbol<TRN>(miArbolRN, archivo, medirCadaOperacion, statsRN);
+  bool lecturaRN = LeerArbol(miArbolRN, archivo, medirCadaOperacion, statsRN);
   
   if (!lecturaRN) {
       std::cerr << "Error al leer el archivo para el RN" << std::endl;
@@ -139,6 +136,7 @@ int main(int argc, char *argv[])
   ReadStats statsHeap;
   std::chrono::steady_clock::time_point t0Heap = std::chrono::steady_clock::now();
   bool lecturaHeap = LeerArbol(miMonticulo, archivo, medirCadaOperacion, statsHeap);
+
   if (!lecturaHeap) {
       std::cerr << "Error al leer el archivo para el Heap" << std::endl;
       return 1;
@@ -146,6 +144,10 @@ int main(int argc, char *argv[])
   std::chrono::steady_clock::time_point t1Heap = std::chrono::steady_clock::now();
   double tiempoLecturaHeap = std::chrono::duration<double>(t1Heap - t0Heap).count();
   statsHeap.secs_total = tiempoLecturaHeap;
+
+  ImprimirResumen("AVL", statsAVL, medirCadaOperacion);
+  ImprimirResumen("Arbol Rojo-Negro", statsRN, medirCadaOperacion);
+  ImprimirResumen("Monticulo", statsHeap, medirCadaOperacion);
 
   /*
     =============================================
@@ -155,14 +157,13 @@ int main(int argc, char *argv[])
   TList inordenAVL, inordenRN, inordenHeap;
 
   // TODO #05: Llamar la función que genera el recorrido en inorden del árbol AVL y lo guarda en una lista dada como parámetro.
-  inordenAVL = avl.obtenerInOrden();
+  miArbolAVL.inordenEnLista(inordenAVL);
 
   // TODO #10: Llamar la función que genera el recorrido en inorden del árbol rojinegro y lo guarda en una lista dada como parámetro.
-  inordenRN.assign(miArbolRN.begin(), miArbolRN.end());
+  miArbolRN.inordenEnLista(inordenRN);
 
   // TODO #15: Llamar la función que genera el recorrido en inorden del montículo y lo guarda en una lista dada como parámetro.
-  inordenHeap = miMonticulo.inOrder();
-
+  miMonticulo.inordenEnLista(inordenHeap);
 
   std::size_t sizeAVL  = inordenAVL.size();
   std::size_t sizeRN   = inordenRN.size();
@@ -188,30 +189,30 @@ int main(int argc, char *argv[])
   */
 
   // TODO #16: Crear iteradores para recorrer cada una de las estructuras lineales 
-  // TList::iterator itAVL  = inordenAVL.begin();
-  // TList::iterator itRN   = inordenRN.begin();
-  // TList::iterator itHeap = inordenHeap.begin();
+  TList::iterator itAVL  = inordenAVL.begin();
+  TList::iterator itRN   = inordenRN.begin();
+  TList::iterator itHeap = inordenHeap.begin();
   
   // TODO #17: Recorrer las estructuras lineales y comparar elemento a elemento la igualdad o desigualdad
-  // bool todosIguales = true;
-  // for (std::size_t i = 0; i < minSize; ++i, ++itAVL, ++itRN, ++itHeap) {
-  //   if (!(*itAVL == *itRN && *itRN == *itHeap)) {
-  //     std::cout << " Diferencia en la posicion " << i
-  //               << " | AVL: " << *itAVL
-  //               << " | RN: "  << *itRN
-  //               << " | Heap: "<< *itHeap << "\n";
-  //     todosIguales = false;
-  //   }
-  // }
+  bool todosIguales = true;
+  for (std::size_t i = 0; i < minSize; ++i, ++itAVL, ++itRN, ++itHeap) {
+  if (!(*itAVL == *itRN && *itRN == *itHeap)) {
+       std::cout << " Diferencia en la posicion " << i
+                 << " | AVL: " << *itAVL
+                 << " | RN: "  << *itRN
+                 << " | Heap: "<< *itHeap << "\n";
+       todosIguales = false;
+     }
+   }
 
   // TODO #18: Informar si los árboles coinciden en la totalidad de los elementos teniendo en cuenta su posición
-  // if (todosIguales && sizeAVL == sizeRN && sizeRN == sizeHeap) {
-  //   std::cout << " ==> Coincidencia total: los tres recorridos inorden son idénticos.\n";
-  // } else if (todosIguales) {
-  //   std::cout << " ==> Coincidencia parcial: igualdad en posiciones comparadas, pero tamaños distintos.\n";
-  // } else {
-  //   std::cout << " ==> No hay coincidencia total entre las tres estructuras.\n";
-  // }
+  if (todosIguales && sizeAVL == sizeRN && sizeRN == sizeHeap) {
+     std::cout << " ==> Coincidencia total: los tres recorridos inorden son idénticos.\n";
+   } else if (todosIguales) {
+     std::cout << " ==> Coincidencia parcial: igualdad en posiciones comparadas, pero tamaños distintos.\n";
+   } else {
+     std::cout << " ==> No hay coincidencia total entre las tres estructuras.\n";
+   }
 
   return (0);
 }
